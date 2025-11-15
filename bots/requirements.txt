@@ -1,0 +1,6 @@
+# Requirements для Telegram ботов УчениЧОК
+
+aiogram==3.10.0
+python-dotenv==1.0.1
+requests==2.32.3
+

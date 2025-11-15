@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УчениЧОК - Создание теста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #FFFFFF;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: #1E293B;
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ANIMATED MESH GRADIENT BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 60% 70%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+            z-index: -1;
+            animation: meshMove 20s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes meshMove {
+            0%, 100% {background-position: 0% 50%, 100% 50%, 50% 0%, 50% 100%;}
+            25% {background-position: 50% 100%, 0% 50%, 100% 50%, 0% 0%;}
+            50% {background-position: 100% 50%, 50% 0%, 50% 100%, 100% 100%;}
+            75% {background-position: 50% 0%, 100% 50%, 0% 50%, 100% 0%;}
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            opacity: 0.4;
+            animation: float 25s infinite linear;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cloud:nth-child(1) { width: 120px; height: 60px; top: 10%; left: -150px; animation-delay: 0s; }
+        .cloud:nth-child(2) { width: 100px; height: 50px; top: 15%; right: -130px; animation-delay: 10s; }
+
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes glow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.2); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* COMPACT HEADER */
+        .app-header {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+            border-bottom: 2px solid rgba(139, 92, 246, 0.1);
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .header-logo {
+            font-size: 2em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .header-subtitle {
+            color: #64748B;
+            font-size: 0.95em;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .step-container {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 2px solid transparent;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow:
+                0 12px 32px rgba(139, 92, 246, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            animation: slideInUp 0.6s ease-out;
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .step-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.03) 0%, rgba(168, 85, 247, 0.03) 100%);
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .step-container:hover {
+            box-shadow:
+                0 20px 48px rgba(139, 92, 246, 0.15),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: #F1F5F9;
+            color: #64748B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin: 0 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #E2E8F0;
+        }
+
+        .step.active {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+            transform: scale(1.1);
+        }
+
+        .step.completed {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .step-line {
+            height: 3px;
+            background: #E2E8F0;
+            flex: 1;
+            margin: 0 15px;
+            position: relative;
+            top: -25px;
+        }
+
+        .step-line.active {
+            background: linear-gradient(45deg, #8B5CF6, #EC4899);
+        }
+
+        h2 {
+            color: #1E293B;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8B5CF6, #A855F7, #8B5CF6, transparent);
+            border-radius: 2px;
+            opacity: 0.8;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            background: #FFFFFF;
+            color: #1E293B;
+            font-weight: 400;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #9CA3AF;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            background: #FFFFFF;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            box-shadow:
+                0 10px 30px rgba(139, 92, 246, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            bottom: -50%;
+            left: -50%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: translateX(-100%) rotate(45deg);
+            transition: transform 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%) rotate(45deg);
+        }
+
+        .btn-primary:hover {
+            box-shadow:
+                0 15px 40px rgba(139, 92, 246, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+
+        .btn-primary.magnetic {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+            color: #64748B;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(100, 116, 139, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
+            color: #475569;
+            box-shadow: 0 6px 20px rgba(100, 116, 139, 0.2);
+        }
+
+        .btn-secondary.magnetic {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+            color: white;
+            box-shadow:
+                0 10px 30px rgba(16, 185, 129, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-success::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            bottom: -50%;
+            left: -50%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: translateX(-100%) rotate(45deg);
+            transition: transform 0.6s;
+        }
+
+        .btn-success:hover::before {
+            transform: translateX(100%) rotate(45deg);
+        }
+
+        .btn-success:hover {
+            box-shadow:
+                0 15px 40px rgba(16, 185, 129, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+
+        .btn-success.magnetic {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        .btn-ai {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            box-shadow:
+                0 10px 30px rgba(139, 92, 246, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+            font-size: 18px;
+            padding: 16px 32px;
+        }
+
+        .btn-ai::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            bottom: -50%;
+            left: -50%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: translateX(-100%) rotate(45deg);
+            transition: transform 0.6s;
+        }
+
+        .btn-ai:hover::before {
+            transform: translateX(100%) rotate(45deg);
+        }
+
+        .btn-ai:hover {
+            box-shadow:
+                0 15px 40px rgba(139, 92, 246, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+
+        .btn-ai.magnetic {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        .ai-section {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 2px solid transparent;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow:
+                0 12px 32px rgba(139, 92, 246, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.04) 0%, rgba(168, 85, 247, 0.04) 100%);
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .ai-section:hover {
+            box-shadow:
+                0 20px 48px rgba(139, 92, 246, 0.18),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+            box-shadow:
+                0 6px 20px rgba(139, 92, 246, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border-radius: 14px;
+            z-index: -1;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow:
+                0 16px 32px rgba(139, 92, 246, 0.12),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        .feature-item h4 {
+            margin: 0 0 8px 0;
+            color: #1E293B;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            margin: 0;
+            color: #64748B;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .question-block {
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 2px solid transparent;
+            box-shadow:
+                0 8px 24px rgba(139, 92, 246, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border-radius: 14px;
+            z-index: -1;
+        }
+
+        .question-block:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 16px 32px rgba(139, 92, 246, 0.12),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: 600;
+            color: #1E293B;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .option-input {
+            padding: 10px;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            transition: border-color 0.3s ease;
+            background: #FFFFFF;
+        }
+
+        .option-input:focus {
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+        }
+
+        .test-info {
+            background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+            border: 2px solid transparent;
+            box-shadow:
+                0 12px 32px rgba(34, 197, 94, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: highlight 0.5s ease-out;
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .test-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.03) 0%, rgba(168, 85, 247, 0.03) 100%);
+            border-radius: 14px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes highlight {
+            0% { background: linear-gradient(135deg, #FFF3CD, #FFF3CD); }
+            100% { background: linear-gradient(135deg, #E3F2FD, #F3E5F5); }
+        }
+
+        .success {
+            color: #16A34A;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error {
+            color: #DC2626;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .step-container {
+                padding: 25px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .step-indicator {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .step-line {
+                display: none;
+            }
+
+            .ai-section, .step-container, .feature-item, .question-block, .test-info {
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+
+    <!-- Компактный хедер -->
+    <header class="app-header">
+        <div class="header-logo">УчениЧОК</div>
+        <div class="header-subtitle">Создание нового теста</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Разделитель секций -->
+        <div style="text-align: center; margin: 40px 0; position: relative;">
+            <div style="width: 100px; height: 4px; background: linear-gradient(90deg, transparent, #8B5CF6, #A855F7, #C084FC, #8B5CF6, transparent); border-radius: 2px; margin: 0 auto; opacity: 0.7;"></div>
+        </div>
+
+        <!-- Генерация теста с ИИ -->
+        <div id="ai-section" class="step-container">
+            <div class="ai-header">
+                <h2>🤖 Создать тест с помощью ИИ</h2>
+                <div class="ai-badge">DeepSeek AI</div>
+            </div>
+
+            <div class="ai-features">
+                <div class="feature-item">
+                    <h4>🎯 Умная генерация</h4>
+                    <p>ИИ создаст релевантные вопросы по вашей теме</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⚡ Быстро</h4>
+                    <p>Тест готов за 10-30 секунд</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎨 Кастомизация</h4>
+                    <p>Укажите дополнительные требования</p>
+                </div>
+            </div>
+
+            <form id="ai-test-form">
+                <div class="form-group">
+                    <label for="ai-topic">📚 Предмет и тема:</label>
+                    <input type="text" id="ai-topic" placeholder="Английский язык: Неправильные глаголы" required>
+                    <small style="color: #666; font-size: 0.9em;">Укажите предмет и конкретную тему (работает для школы, техникума, университета)</small>
+                </div>
+
+                <!-- НОВОЕ: Уровень образования -->
+                <div class="form-group">
+                    <label for="ai-education-level">🎓 Уровень образования (целевая аудитория):</label>
+                    <select id="ai-education-level" style="width: 100%; padding: 12px; border: 2px solid #E1E8ED; border-radius: 8px; font-size: 15px;">
+                        <option value="">🌍 Универсальный (для всех уровней)</option>
+                        <optgroup label="Школьное образование">
+                            <option value="primary">🎒 Начальная школа (1-4 класс)</option>
+                            <option value="middle_school">📚 Средняя школа (5-9 класс)</option>
+                            <option value="high_school">🎓 Старшая школа (10-11 класс, ЕГЭ)</option>
+                        </optgroup>
+                        <optgroup label="Профессиональное образование">
+                            <option value="vocational">🔧 СПО/Техникум (среднее профессиональное)</option>
+                            <option value="professional">💼 Профессиональная подготовка</option>
+                        </optgroup>
+                        <optgroup label="Высшее образование">
+                            <option value="bachelor">🏛️ ВУЗ - Бакалавриат (1-4 курс)</option>
+                            <option value="master">🎯 ВУЗ - Магистратура (1-2 курс)</option>
+                        </optgroup>
+                    </select>
+                    <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                        ℹ️ ИИ адаптирует язык и сложность вопросов под выбранную аудиторию
+                    </small>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="ai-difficulty">🎚️ Уровень сложности:</label>
+                        <select id="ai-difficulty">
+                            <option value="very_easy">⭐ Очень легкий (факты, термины)</option>
+                            <option value="easy">⭐⭐ Легкий (понимание концепций)</option>
+                            <option value="medium" selected>⭐⭐⭐ Средний (применение знаний)</option>
+                            <option value="hard">⭐⭐⭐⭐ Сложный (анализ данных)</option>
+                            <option value="very_hard">⭐⭐⭐⭐⭐ Очень сложный (критическое мышление)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ai-questions">❓ Количество вопросов:</label>
+                        <input type="number" id="ai-questions" value="10" min="5" max="50" required>
+                        <small style="color: #666; font-size: 0.85em;">от 5 до 50</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ai-instructions">🎯 Что включить в тест:</label>
+                    <textarea id="ai-instructions" rows="3" placeholder="Включить глаголы на темы движения и изменения состояния, добавить примеры использования в контексте, вопросы на три формы глагола"></textarea>
+                    <small style="color: #666; font-size: 0.9em;">Опишите, на чем сделать акцент, что обязательно включить или исключить (для любого уровня образования)</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-ai" id="generate-btn">
+                        🚀 Сгенерировать тест
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Шаг 1: Основные настройки -->
+        <div id="step1-content" class="step-container hidden">
+            <div class="step-indicator">
+                <div class="step active" id="step-1">1</div>
+                <div class="step-line" id="line-1"></div>
+                <div class="step" id="step-2">2</div>
+                <div class="step-line" id="line-2"></div>
+                <div class="step" id="step-3">3</div>
+                <div class="step-line" id="line-3"></div>
+                <div class="step" id="step-4">4</div>
+            </div>
+
+            <h2>📝 Шаг 1: Основные настройки теста</h2>
+            <div class="form-group">
+                <label for="test-title">Название теста:</label>
+                <input type="text" id="test-title" placeholder="Например: Тест по английскому языку - Грамматика">
+            </div>
+            <div class="form-group">
+                <label for="question-count">Количество вопросов:</label>
+                <input type="number" id="question-count" min="1" max="50" value="10">
+            </div>
+            <div class="form-group">
+                <label for="time-limit">Ограничение по времени (минуты, опционально):</label>
+                <input type="number" id="time-limit" min="1" max="180" placeholder="Без ограничения">
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="anti-cheating"> Включить защиту от списывания
+                </label>
+            </div>
+            <div class="button-group">
+                <button class="btn-secondary" onclick="showAIScreen()">← К ИИ генерации</button>
+                <button class="btn-primary" onclick="nextStep(1)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Разделитель секций -->
+        <div style="text-align: center; margin: 40px 0; position: relative;">
+            <div style="width: 120px; height: 4px; background: linear-gradient(90deg, transparent, #8B5CF6, #A855F7, #C084FC, #DDD6FE, #8B5CF6, transparent); border-radius: 2px; margin: 0 auto; opacity: 0.8;"></div>
+        </div>
+
+        <!-- Переход к ручному созданию -->
+        <div class="step-container">
+            <h2>🔧 Или создайте тест вручную</h2>
+            <p>Если вам нужны более точные вопросы или специальная структура, создайте тест вручную.</p>
+            <div class="button-group">
+                <button class="btn-primary" onclick="showManualCreation()">📝 Создать вручную</button>
+            </div>
+        </div>
+
+        <!-- Шаг 2: Настройка оценок -->
+        <div id="step2-content" class="step-container hidden">
+            <h2>📊 Шаг 2: Градация оценок</h2>
+            <p>Установите минимальный процент для каждой оценки:</p>
+            <div class="form-group">
+                <label for="grade-5">Оценка 5 (от %):</label>
+                <input type="number" id="grade-5" min="0" max="100" value="90">
+            </div>
+            <div class="form-group">
+                <label for="grade-4">Оценка 4 (от %):</label>
+                <input type="number" id="grade-4" min="0" max="100" value="75">
+            </div>
+            <div class="form-group">
+                <label for="grade-3">Оценка 3 (от %):</label>
+                <input type="number" id="grade-3" min="0" max="100" value="60">
+            </div>
+            <div class="form-group">
+                <label for="grade-2">Оценка 2 (до %):</label>
+                <input type="number" id="grade-2" min="0" max="100" value="0">
+            </div>
+            <div class="button-group">
+                <button class="btn-secondary" onclick="prevStep(2)">← Назад</button>
+                <button class="btn-primary" onclick="nextStep(2)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Шаг 3: Создание вопросов -->
+        <div id="step3-content" class="step-container hidden">
+            <h2>❓ Шаг 3: Создание вопросов</h2>
+            <div id="questions-container">
+                <!-- Вопросы будут добавляться динамически -->
+            </div>
+            <div class="button-group">
+                <button class="btn-secondary" onclick="prevStep(3)">← Назад</button>
+                <button class="btn-primary" onclick="nextStep(3)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Предварительный просмотр ИИ-теста -->
+        <div id="ai-preview-section" class="step-container hidden">
+            <h2>👁️ Предварительный просмотр теста</h2>
+            <div id="preview-test-info" class="test-info">
+                <h3 id="preview-title"></h3>
+                <p><strong>ID теста:</strong> <span id="preview-test-id"></span></p>
+                <p><strong>Пароль:</strong> <span id="preview-password"></span></p>
+            </div>
+
+            <div id="preview-questions" style="margin-top: 20px;">
+                <!-- Вопросы будут загружены динамически -->
+            </div>
+
+            <div class="button-group" style="margin-top: 30px;">
+                <button class="btn-secondary" onclick="regenerateTest()">🔄 Сгенерировать заново</button>
+                <button class="btn-primary" onclick="editTestManually()">✏️ Редактировать вручную</button>
+                <button class="btn-success" onclick="confirmTest()">✅ Подтвердить и сохранить</button>
+            </div>
+        </div>
+
+        <!-- Шаг 4: Завершение -->
+        <div id="step4-content" class="step-container hidden">
+            <h2>✅ Шаг 4: Завершение создания теста</h2>
+            <div id="final-test-info" class="test-info">
+                <h3>Тест готов!</h3>
+                <p>Ваш тест был успешно создан. Вот данные для доступа:</p>
+                <p><strong>ID теста:</strong> <span id="final-test-id"></span></p>
+                <p><strong>Пароль:</strong> <span id="final-test-password"></span></p>
+                <p style="color: #666; font-size: 0.9em;">Отправьте эти данные студентам для прохождения теста.</p>
+
+                <div class="share-buttons" style="margin-top: 20px;">
+                    <button class="btn-primary" onclick="copyTestLink()" style="margin-right: 10px;">
+                        📋 Копировать данные
+                    </button>
+                    <button class="btn-secondary" onclick="shareViaTelegram()">
+                        📱 Поделиться в Telegram
+                    </button>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn-secondary" onclick="prevStep(4)">← Назад</button>
+                <button class="btn-success" onclick="finishTest()">Готово! Перейти в кабинет</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let testData = {
+            title: '',
+            questionCount: 10,
+            timeLimit: null,
+            antiCheating: false,
+            gradingScale: {},
+            questions: []
+        };
+        let teacherId = null;
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Проверяем авторизацию через localStorage
+            const storedTeacherId = localStorage.getItem('teacher_id');
+            if (storedTeacherId) {
+                teacherId = storedTeacherId;
+                console.log('Пользователь авторизован через localStorage, ID:', teacherId);
+                // Показываем экран с ИИ генерацией по умолчанию
+                showAIScreen();
+            } else {
+                // Проверяем авторизацию через API как резерв
+                try {
+                    const authResponse = await fetch('/api/check_auth');
+                    const authData = await authResponse.json();
+
+                    if (authData.authenticated) {
+                        teacherId = authData.teacher_id;
+                        console.log('Пользователь авторизован через API, ID:', teacherId);
+                        // Сохраняем в localStorage
+                        localStorage.setItem('teacher_id', authData.teacher_id);
+                        localStorage.setItem('teacher_name', authData.name);
+                        localStorage.setItem('teacher_email', authData.email);
+                        // Показываем экран с ИИ генерацией по умолчанию
+                        showAIScreen();
+                    } else {
+                        console.log('Пользователь не авторизован для ИИ создания');
+                        alert('Необходимо войти в систему');
+                        window.location.href = '/teacher/login';
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Auth check failed:', error);
+                    alert('Ошибка проверки авторизации');
+                    window.location.href = '/teacher/login';
+                }
+            }
+        });
+
+        // Генерация теста с ИИ (ОБНОВЛЕНО: поддержка уровней образования)
+        document.getElementById('ai-test-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const topic = document.getElementById('ai-topic').value.trim();
+            const difficulty = document.getElementById('ai-difficulty').value;
+            const questionsCount = document.getElementById('ai-questions').value;
+            const instructions = document.getElementById('ai-instructions').value.trim();
+            
+            // НОВОЕ: Получаем уровень образования
+            const educationLevel = document.getElementById('ai-education-level').value;
+
+            if (!topic) {
+                alert('Введите тему теста');
+                return;
+            }
+
+            const generateBtn = document.getElementById('generate-btn');
+            generateBtn.classList.add('loading');
+            generateBtn.disabled = true;
+            generateBtn.textContent = '🎯 Генерирую вопросы...';
+
+            try {
+                // ОБНОВЛЕНО: добавлен education_level и question_types
+                const requestBody = {
+                    topic: topic,
+                    difficulty: difficulty,
+                    question_count: parseInt(questionsCount),
+                    instructions: instructions,
+                    teacher_id: teacherId,
+                    question_types: ['multiple_choice']  // Пока только множественный выбор
+                };
+                
+                // Добавляем education_level только если выбран (не пустой)
+                if (educationLevel) {
+                    requestBody.education_level = educationLevel;
+                }
+                
+                const response = await fetch('/api/generate_test_ai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include', // Важно для сессий
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Показываем предварительный просмотр теста
+                    showTestPreview(data.test_id, data.title, data.password);
+                } else {
+                    alert('Ошибка генерации: ' + (data.error || 'Неизвестная ошибка'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Ошибка подключения к ИИ. Попробуйте позже.');
+            } finally {
+                generateBtn.classList.remove('loading');
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = '🚀 Сгенерировать тест';
+            }
+        });
+
+        function showAIScreen() {
+            document.getElementById('ai-section').classList.remove('hidden');
+            document.getElementById('ai-preview-section').classList.add('hidden');
+            document.getElementById('step1-content').classList.add('hidden');
+            document.getElementById('step2-content').classList.add('hidden');
+            document.getElementById('step3-content').classList.add('hidden');
+            document.getElementById('step4-content').classList.add('hidden');
+        }
+
+        async function showTestPreview(testId, title, password) {
+            document.getElementById('ai-section').classList.add('hidden');
+            document.getElementById('ai-preview-section').classList.remove('hidden');
+
+            document.getElementById('preview-title').textContent = title;
+            document.getElementById('preview-test-id').textContent = testId;
+            document.getElementById('preview-password').textContent = password;
+
+            // Загружаем вопросы для предварительного просмотра
+            await loadTestQuestions(testId);
+        }
+
+        async function loadTestQuestions(testId) {
+            try {
+                const response = await fetch(`/api/get_questions/${testId}`, {
+                    credentials: 'include' // Важно для сессий
+                });
+                const questions = await response.json();
+
+                const container = document.getElementById('preview-questions');
+                container.innerHTML = '';
+
+                questions.forEach((question, index) => {
+                    const questionDiv = document.createElement('div');
+                    questionDiv.className = 'question-block';
+                    questionDiv.innerHTML = `
+                        <div class="question-header">
+                            <span class="question-number">Вопрос ${index + 1}</span>
+                            <button class="btn-secondary" onclick="editQuestion(${question.id})" style="font-size: 12px; padding: 5px 10px;">✏️ Редактировать</button>
+                        </div>
+                        <div style="margin: 10px 0; font-size: 16px; font-weight: 500;">
+                            <span data-question-text>${question.question_text}</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+                            <div data-option><strong>A:</strong> ${question.options[0]}</div>
+                            <div data-option><strong>B:</strong> ${question.options[1]}</div>
+                            <div data-option><strong>C:</strong> ${question.options[2]}</div>
+                            <div data-option><strong>D:</strong> ${question.options[3]}</div>
+                        </div>
+                        <div style="color: #28A745; font-weight: bold;" data-correct-answer>
+                            <strong>Правильный ответ:</strong> ${question.correct_answer}
+                        </div>
+                        <div style="color: #666;" data-points>
+                            <strong>Баллы:</strong> ${question.points}
+                        </div>
+                    `;
+                    container.appendChild(questionDiv);
+                });
+            } catch (error) {
+                console.error('Error loading questions:', error);
+                document.getElementById('preview-questions').innerHTML = '<p style="color: red;">Ошибка загрузки вопросов</p>';
+            }
+        }
+
+        function regenerateTest() {
+            // Возвращаемся к форме генерации
+            showAIScreen();
+        }
+
+        function editTestManually() {
+            // После генерации ИИ можно редактировать вопросы inline
+            alert('✨ Используйте кнопку "✏️ Редактировать" на каждом вопросе для редактирования!');
+        }
+
+        function confirmTest() {
+            const testId = document.getElementById('preview-test-id').textContent;
+            alert(`Тест успешно сохранен! ID: ${testId}`);
+            window.location.href = `/teacher/dashboard/${teacherId}`;
+        }
+
+        async function editQuestion(questionId) {
+            // Находим элемент вопроса
+            const questionBlock = event.target.closest('.question-block');
+            if (!questionBlock) return;
+
+            // Получаем текущие данные
+            const questionTextEl = questionBlock.querySelector('[data-question-text]');
+            const optionsEls = questionBlock.querySelectorAll('[data-option]');
+            const correctAnswerEl = questionBlock.querySelector('[data-correct-answer]');
+            const pointsEl = questionBlock.querySelector('[data-points]');
+
+            const currentQuestion = questionTextEl.textContent.trim();
+            const currentOptions = Array.from(optionsEls).map(el => el.textContent.split(': ')[1]);
+            const currentCorrectAnswer = correctAnswerEl.textContent.split(': ')[1].trim();
+            const currentPoints = parseInt(pointsEl.textContent.split(': ')[1]);
+
+            // Создаем форму редактирования
+            questionBlock.innerHTML = `
+                <div class="question-header">
+                    <span class="question-number">Редактирование вопроса ${questionId}</span>
+                </div>
+                <div style="margin: 15px 0;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">Вопрос:</label>
+                    <textarea id="edit-question-${questionId}" rows="3" style="width: 100%; padding: 10px; border: 2px solid #E1E8ED; border-radius: 8px;">${currentQuestion}</textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">A:</label>
+                        <input type="text" id="edit-option-a-${questionId}" value="${currentOptions[0]}" style="width: 100%; padding: 8px; border: 2px solid #E1E8ED; border-radius: 8px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">B:</label>
+                        <input type="text" id="edit-option-b-${questionId}" value="${currentOptions[1]}" style="width: 100%; padding: 8px; border: 2px solid #E1E8ED; border-radius: 8px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">C:</label>
+                        <input type="text" id="edit-option-c-${questionId}" value="${currentOptions[2]}" style="width: 100%; padding: 8px; border: 2px solid #E1E8ED; border-radius: 8px;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">D:</label>
+                        <input type="text" id="edit-option-d-${questionId}" value="${currentOptions[3]}" style="width: 100%; padding: 8px; border: 2px solid #E1E8ED; border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Правильный ответ:</label>
+                        <select id="edit-correct-${questionId}" style="width: 100%; padding: 8px; border: 2px solid #E1E8ED; border-radius: 8px;">
+                            <option value="A" ${currentCorrectAnswer === 'A' ? 'selected' : ''}>A</option>
+                            <option value="B" ${currentCorrectAnswer === 'B' ? 'selected' : ''}>B</option>
+                            <option value="C" ${currentCorrectAnswer === 'C' ? 'selected' : ''}>C</option>
+                            <option value="D" ${currentCorrectAnswer === 'D' ? 'selected' : ''}>D</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Баллы:</label>
+                        <input type="number" id="edit-points-${questionId}" value="${currentPoints}" min="1" max="10" style="width: 100%; padding: 8px; border: 2px solid #E1E8ED; border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn-success" onclick="saveEditedQuestion(${questionId})" style="flex: 1;">✅ Сохранить</button>
+                    <button class="btn-secondary" onclick="cancelEditQuestion(${questionId})" style="flex: 1;">❌ Отмена</button>
+                    <button class="btn-secondary" onclick="deleteQuestionConfirm(${questionId})" style="background: #DC3545;">🗑️ Удалить</button>
+                </div>
+            `;
+        }
+
+        async function saveEditedQuestion(questionId) {
+            const questionText = document.getElementById(`edit-question-${questionId}`).value.trim();
+            const optionA = document.getElementById(`edit-option-a-${questionId}`).value.trim();
+            const optionB = document.getElementById(`edit-option-b-${questionId}`).value.trim();
+            const optionC = document.getElementById(`edit-option-c-${questionId}`).value.trim();
+            const optionD = document.getElementById(`edit-option-d-${questionId}`).value.trim();
+            const correctAnswer = document.getElementById(`edit-correct-${questionId}`).value;
+            const points = parseInt(document.getElementById(`edit-points-${questionId}`).value);
+
+            // Валидация
+            if (!questionText || !optionA || !optionB || !optionC || !optionD) {
+                alert('Заполните все поля!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/update_question/${questionId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        question_text: questionText,
+                        options: [optionA, optionB, optionC, optionD],
+                        correct_answer: correctAnswer,
+                        points: points
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('✅ Вопрос успешно обновлен!');
+                    // Перезагружаем вопросы
+                    const testId = document.getElementById('preview-test-id').textContent;
+                    await loadTestQuestions(testId);
+                } else {
+                    alert('❌ Ошибка: ' + (data.error || 'Не удалось обновить вопрос'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Ошибка подключения к серверу');
+            }
+        }
+
+        function cancelEditQuestion(questionId) {
+            // Перезагружаем вопросы
+            const testId = document.getElementById('preview-test-id').textContent;
+            loadTestQuestions(testId);
+        }
+
+        async function deleteQuestionConfirm(questionId) {
+            if (!confirm('Вы уверены, что хотите удалить этот вопрос?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/delete_question/${questionId}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('✅ Вопрос удален!');
+                    // Перезагружаем вопросы
+                    const testId = document.getElementById('preview-test-id').textContent;
+                    await loadTestQuestions(testId);
+                } else {
+                    alert('❌ Ошибка: ' + (data.error || 'Не удалось удалить вопрос'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Ошибка подключения к серверу');
+            }
+        }
+
+        function showManualCreation() {
+            document.getElementById('ai-section').classList.add('hidden');
+            showStep(1);
+        }
+
+        // Инициализация Telegram Web App
+        if (window.Telegram && window.Telegram.WebApp) {
+            const webApp = window.Telegram.WebApp;
+            webApp.ready();
+            webApp.expand();
+        }
+
+        function showStep(stepNumber) {
+            // Скрываем все шаги
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step${i}-content`).classList.add('hidden');
+            }
+
+            // Показываем нужный шаг
+            document.getElementById(`step${stepNumber}-content`).classList.remove('hidden');
+            currentStep = stepNumber;
+
+            // Обновляем индикатор шагов
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                if (i < stepNumber) {
+                    stepEl.classList.add('completed');
+                    stepEl.classList.remove('active');
+                } else if (i === stepNumber) {
+                    stepEl.classList.add('active');
+                    stepEl.classList.remove('completed');
+                } else {
+                    stepEl.classList.remove('active', 'completed');
+                }
+            }
+
+            // Обновляем линии
+            for (let i = 1; i <= 3; i++) {
+                const lineEl = document.getElementById(`line-${i}`);
+                if (i < stepNumber) {
+                    lineEl.classList.add('active');
+                } else {
+                    lineEl.classList.remove('active');
+                }
+            }
+
+            // Специальная логика для шага 3
+            if (stepNumber === 3) {
+                generateQuestions();
+            }
+        }
+
+        function nextStep(currentStep) {
+            if (currentStep === 1) {
+                // Валидация шага 1
+                const title = document.getElementById('test-title').value;
+                const questionCount = parseInt(document.getElementById('question-count').value);
+                const timeLimit = document.getElementById('time-limit').value;
+                const antiCheating = document.getElementById('anti-cheating').checked;
+
+                if (!title) {
+                    alert('Введите название теста');
+                    return;
+                }
+
+                if (questionCount < 1 || questionCount > 50) {
+                    alert('Количество вопросов должно быть от 1 до 50');
+                    return;
+                }
+
+                testData.title = title;
+                testData.questionCount = questionCount;
+                testData.timeLimit = timeLimit ? parseInt(timeLimit) : null;
+                testData.antiCheating = antiCheating;
+
+                showStep(2);
+            } else if (currentStep === 2) {
+                // Валидация градации оценок
+                const grades = {
+                    '5': parseInt(document.getElementById('grade-5').value),
+                    '4': parseInt(document.getElementById('grade-4').value),
+                    '3': parseInt(document.getElementById('grade-3').value),
+                    '2': parseInt(document.getElementById('grade-2').value)
+                };
+
+                // Проверка на убывающий порядок
+                if (grades['5'] <= grades['4'] || grades['4'] <= grades['3'] || grades['3'] <= grades['2']) {
+                    alert('Оценки должны быть в убывающем порядке!');
+                    return;
+                }
+
+                testData.gradingScale = grades;
+                showStep(3);
+            } else if (currentStep === 3) {
+                // Проверяем заполнение всех вопросов
+                if (!validateQuestions()) {
+                    alert('Заполните все вопросы и ответы');
+                    return;
+                }
+
+                // Создаем тест
+                createTest();
+            }
+        }
+
+        function prevStep(currentStep) {
+            showStep(currentStep - 1);
+        }
+
+        function generateQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= testData.questionCount; i++) {
+                const questionBlock = document.createElement('div');
+                questionBlock.className = 'question-block';
+                questionBlock.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Вопрос ${i}</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Текст вопроса:</label>
+                        <textarea id="q-text-${i}" rows="3" placeholder="Введите текст вопроса"></textarea>
+                    </div>
+                    <div class="options-grid">
+                        <div class="form-group">
+                            <label for="opt-a-${i}">Вариант A:</label>
+                            <input type="text" class="option-input" id="opt-a-${i}" placeholder="Ответ A">
+                        </div>
+                        <div class="form-group">
+                            <label for="opt-b-${i}">Вариант B:</label>
+                            <input type="text" class="option-input" id="opt-b-${i}" placeholder="Ответ B">
+                        </div>
+                        <div class="form-group">
+                            <label for="opt-c-${i}">Вариант C:</label>
+                            <input type="text" class="option-input" id="opt-c-${i}" placeholder="Ответ C">
+                        </div>
+                        <div class="form-group">
+                            <label for="opt-d-${i}">Вариант D:</label>
+                            <input type="text" class="option-input" id="opt-d-${i}" placeholder="Ответ D">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="correct-${i}">Правильный ответ:</label>
+                        <select id="correct-${i}">
+                            <option value="">Выберите...</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="points-${i}">Баллы за вопрос:</label>
+                        <input type="number" id="points-${i}" value="1" min="1" max="10">
+                    </div>
+                `;
+                container.appendChild(questionBlock);
+            }
+        }
+
+        function validateQuestions() {
+            testData.questions = [];
+
+            for (let i = 1; i <= testData.questionCount; i++) {
+                const questionText = document.getElementById(`q-text-${i}`).value;
+                const optA = document.getElementById(`opt-a-${i}`).value;
+                const optB = document.getElementById(`opt-b-${i}`).value;
+                const optC = document.getElementById(`opt-c-${i}`).value;
+                const optD = document.getElementById(`opt-d-${i}`).value;
+                const correct = document.getElementById(`correct-${i}`).value;
+                const points = parseInt(document.getElementById(`points-${i}`).value);
+
+                if (!questionText || !optA || !optB || !optC || !optD || !correct) {
+                    return false;
+                }
+
+                testData.questions.push({
+                    order: i,
+                    text: questionText,
+                    options: [optA, optB, optC, optD],
+                    correct: correct,
+                    points: points
+                });
+            }
+
+            return true;
+        }
+
+        async function createTest() {
+            try {
+                const response = await fetch('/api/create_test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include', // Важно для сессий
+                    body: JSON.stringify({
+                        title: testData.title,
+                        teacher_id: teacherId,
+                        question_count: testData.questionCount,
+                        time_limit: testData.timeLimit,
+                        anti_cheating: testData.antiCheating,
+                        grading_scale: JSON.stringify(testData.gradingScale)
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    alert('Ошибка создания теста: ' + data.error);
+                    return;
+                }
+
+                // Сохраняем ID теста
+                const testId = data.test_id;
+
+                // Добавляем вопросы
+                for (const question of testData.questions) {
+                    await fetch('/api/add_question', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include', // Важно для сессий
+                        body: JSON.stringify({
+                            test_id: testId,
+                            question_order: question.order,
+                            question_text: question.text,
+                            options: question.options,
+                            correct_answer: question.correct,
+                            points: question.points
+                        })
+                    });
+                }
+
+                // Показываем финальную информацию
+                document.getElementById('final-test-id').textContent = testId;
+                document.getElementById('final-test-password').textContent = data.password;
+                showStep(4);
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Ошибка создания теста');
+            }
+        }
+
+        function copyTestLink() {
+            const testId = document.getElementById('final-test-id').textContent;
+            const password = document.getElementById('final-test-password').textContent;
+            const testInfo = `УчениЧОК - Тест\nID: ${testId}\nПароль: ${password}`;
+
+            navigator.clipboard.writeText(testInfo).then(() => {
+                alert('Данные теста скопированы в буфер обмена!');
+            }).catch(() => {
+                // Fallback для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = testInfo;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Данные теста скопированы в буфер обмена!');
+            });
+        }
+
+        function shareViaTelegram() {
+            const testId = document.getElementById('final-test-id').textContent;
+            const password = document.getElementById('final-test-password').textContent;
+            const message = `УчениЧОК - Тест\nID: ${testId}\nПароль: ${password}`;
+            const encodedMessage = encodeURIComponent(message);
+            const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.origin)}&text=${encodedMessage}`;
+
+            window.open(telegramUrl, '_blank');
+        }
+
+        function finishTest() {
+            window.location.href = `/teacher/dashboard/${teacherId}`;
+        }
+
+        function goBack() {
+            window.location.href = `/teacher/dashboard/${teacherId}`;
+        }
+
+        // ============================================
+        // МАГНИТНЫЕ КНОПКИ
+        // ============================================
+        function initMagneticButtons() {
+            const buttons = document.querySelectorAll('.btn-primary, .btn-secondary, .btn-success, .btn-ai, .method-card');
+            buttons.forEach(button => {
+                button.classList.add('magnetic');
+                button.addEventListener('mousemove', function(e) {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    const distance = Math.sqrt(x * x + y * y);
+                    if (distance < 80) {
+                        button.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.03)`;
+                    }
+                });
+                button.addEventListener('mouseleave', function() {
+                    button.style.transform = 'translate(0, 0) scale(1)';
+                });
+            });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            initMagneticButtons();
+            // Периодически проверяем новые кнопки (для динамически добавленных)
+            setInterval(initMagneticButtons, 2000);
+        });
+    </script>
+</body>
+</html>

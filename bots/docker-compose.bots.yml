@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Основной бот (для создания тестов и прохождения)
+  main_bot:
+    build: .
+    container_name: uchenichok_main_bot
+    command: python bot.py
+    env_file:
+      - ../.env
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - WEB_APP_URL=${WEB_APP_URL:-https://uchenichok.ru}
+    volumes:
+      - ./bot.log:/app/bot.log
+    restart: unless-stopped
+    networks:
+      - uchenichok_network
+
+  # Бот авторизации (для связи Telegram с веб-аккаунтом)
+  auth_bot:
+    build: .
+    container_name: uchenichok_auth_bot
+    command: python auth_bot.py
+    env_file:
+      - ../.env
+    environment:
+      - AUTH_BOT_TOKEN=${AUTH_BOT_TOKEN}
+      - WEB_APP_URL=${WEB_APP_URL:-https://uchenichok.ru}
+      - AUTH_CODES_DIR=/app/auth_codes
+    volumes:
+      - ../web/auth_codes:/app/auth_codes
+      - ./auth_bot.log:/app/auth_bot.log
+    restart: unless-stopped
+    networks:
+      - uchenichok_network
+
+networks:
+  uchenichok_network:
+    external: true
+

@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УчениЧОК - Прохождение теста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #FFFFFF;
+            background-attachment: fixed;
+            position: relative;
+            color: #1E293B;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            perspective: 1000px;
+            overflow-x: hidden;
+        }
+
+        /* Modern background pattern */
+        /* ANIMATED MESH GRADIENT BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 60% 70%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+            z-index: -1;
+            animation: meshMove 20s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes meshMove {
+            0%, 100% {background-position: 0% 50%, 100% 50%, 50% 0%, 50% 100%;}
+            25% {background-position: 50% 100%, 0% 50%, 100% 50%, 0% 0%;}
+            50% {background-position: 100% 50%, 50% 0%, 50% 100%, 100% 100%;}
+            75% {background-position: 50% 0%, 100% 50%, 0% 50%, 100% 0%;}
+        }
+
+        /* Particle effect */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Анимированные облака с параллаксом */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.6;
+            animation: float 20s infinite linear;
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+        }
+
+        /* COMPACT HEADER */
+        .app-header {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.1);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .header-logo {
+            font-size: 2em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            font-size: 0.9em;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        @keyframes numberCount {
+            0% {
+                transform: translateY(20px) scale(0.8) rotateX(-20deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-5px) scale(1.1) rotateX(10deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(0) scale(1) rotateX(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes floating3D {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotateX(2deg) rotateY(1deg);
+            }
+            50% {
+                transform: translateY(-20px) rotateX(0deg) rotateY(-1deg);
+            }
+            75% {
+                transform: translateY(-10px) rotateX(-2deg) rotateY(1deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes floatingSmooth {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.6;
+                box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+            }
+        }
+
+        .cloud:nth-child(1) {
+            width: 120px;
+            height: 60px;
+            top: 10%;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            width: 100px;
+            height: 50px;
+            top: 15%;
+            right: -130px;
+            animation-delay: 10s;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* SECTION CARDS */
+        #auth-section, #register-section {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 
+                0 10px 40px rgba(139, 92, 246, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        #auth-section h2, #register-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            color: #1E293B;
+            font-weight: 800;
+        }
+
+        .step-container {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(139, 92, 246, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+            animation: slideInUp 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .step-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(139, 92, 246, 0.02));
+            border-radius: 0px;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            color: #1E293B;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495E;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E1E8ED;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667EEA;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px 0 rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28A745, #20C997);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .question {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            margin: 25px 0;
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 4px solid #8b5cf6;
+            animation: fadeIn 0.5s ease-out;
+            box-shadow: 
+                0 8px 32px rgba(139, 92, 246, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.03), rgba(139, 92, 246, 0.01));
+            border-radius: 0px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question h3 {
+            color: #1E293B;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            display: block;
+            margin: 15px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1E293B;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .option:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 
+                0 8px 24px rgba(139, 92, 246, 0.15),
+                0 0 0 1px rgba(139, 92, 246, 0.2);
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);
+            color: #1E293B;
+            border-color: #8B5CF6;
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 
+                0 8px 24px rgba(139, 92, 246, 0.2),
+                0 0 0 2px rgba(139, 92, 246, 0.3);
+        }
+
+        .progress {
+            background: linear-gradient(135deg, #F8FAFC 0%, #FAF5FF 100%);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 4px solid #8B5CF6;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+        }
+
+        .timer-warning {
+            color: #DC3545;
+            font-weight: bold;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .btn-loading {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-loading::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            border-radius: 6px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .nav-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 8px;
+            margin: 0 4px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #64748B;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .nav-btn.current {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            border-color: #8B5CF6;
+            transform: scale(1.15);
+            box-shadow: 
+                0 4px 16px rgba(139, 92, 246, 0.4),
+                0 0 0 2px rgba(139, 92, 246, 0.3);
+            z-index: 10;
+        }
+
+        .nav-btn.answered {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            color: #065F46;
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+        }
+
+        .nav-btn.unanswered {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            color: #94A3B8;
+            border-color: rgba(226, 232, 240, 0.8);
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-btn:hover::before {
+            opacity: 1;
+        }
+
+        .result {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            margin: 20px 0;
+            animation: celebrate 0.8s ease-out;
+            box-shadow: 
+                0 20px 40px rgba(139, 92, 246, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(0.9); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result h2 {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .result p {
+            font-size: 1.2em;
+            color: #1E293B;
+            margin: 10px 0;
+        }
+
+        .score-highlight {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .error {
+            color: #DC3545;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(220, 53, 69, 0.3);
+            border-left: 4px solid #DC3545;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.15);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(139, 92, 246, 0.5);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .step-container {
+                padding: 20px;
+            }
+
+            .question {
+                padding: 20px;
+            }
+
+            .option {
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .question-nav {
+                overflow-x: auto;
+                white-space: nowrap;
+                padding: 10px 0;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+                margin: 0 1px;
+                flex-shrink: 0;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .button-group button {
+                width: 100%;
+                padding: 14px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="particles" id="particles"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+
+    <!-- Компактный хедер -->
+    <header class="app-header">
+        <div class="header-logo">УчениЧОК</div>
+        <div class="header-subtitle">Платформа тестирования</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Авторизация -->
+        <div id="auth-section">
+            <h2>🔐 Вход в тест</h2>
+            <div class="form-group">
+                <label for="test-id">ID теста:</label>
+                <input type="text" id="test-id" placeholder="Введите ID теста" required>
+            </div>
+            <div class="form-group">
+                <label for="test-password">Пароль:</label>
+                <input type="password" id="test-password" placeholder="Введите пароль" required>
+            </div>
+            <button onclick="verifyAccess()" id="auth-btn" class="btn-primary">Продолжить</button>
+        </div>
+
+        <!-- Регистрация -->
+        <div id="register-section" class="hidden">
+            <h2>📝 Регистрация</h2>
+            <div class="form-group">
+                <label for="student-name">ФИО:</label>
+                <input type="text" id="student-name" placeholder="Введите ваше ФИО" required>
+            </div>
+            <div class="form-group">
+                <label for="student-group">Группа:</label>
+                <input type="text" id="student-group" placeholder="Введите вашу группу" required>
+            </div>
+            <button onclick="registerStudent()" id="register-btn" class="btn-primary">Начать тест</button>
+        </div>
+
+        <!-- Тест -->
+        <div id="test-section" class="hidden">
+            <div class="progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="progress-text">Вопрос 1 из N</span>
+                <div id="timer-container" class="hidden">
+                    <span id="timer">Осталось: --:--</span>
+                </div>
+            </div>
+
+            <!-- Навигация по вопросам -->
+            <div class="question-nav" id="question-nav" style="margin: 15px 0; text-align: center;">
+                <!-- Кнопки навигации будут добавлены динамически -->
+            </div>
+
+            <div id="question-container"></div>
+            <div class="button-group">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden">← Предыдущий</button>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden">Следующий вопрос →</button>
+                <button id="finish-btn" onclick="finishTest()" class="hidden btn-success">Завершить тест ✅</button>
+            </div>
+        </div>
+
+        <!-- Результат -->
+        <div id="result-section" class="hidden">
+            <div class="result">
+                <h2>Тест завершен!</h2>
+                <p id="final-score"></p>
+                <div id="answers-review" style="margin-top: 20px; text-align: left;">
+                    <h3>Проверка ответов:</h3>
+                    <div id="answers-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-message" class="error hidden"></div>
+    </div>
+
+    <script>
+        let currentTestId = null;
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let answers = [];
+        let studentId = null;
+        let telegramId = null;
+        let testInfo = {};
+        let timerInterval = null;
+        let timeRemaining = 0;
+
+        // Инициализация Telegram Web App
+        if (window.Telegram && window.Telegram.WebApp) {
+            const webApp = window.Telegram.WebApp;
+            webApp.ready();
+            webApp.expand();
+            
+            // Получаем данные пользователя из Telegram
+            if (webApp.initDataUnsafe && webApp.initDataUnsafe.user) {
+                telegramId = webApp.initDataUnsafe.user.id;
+            }
+        }
+
+        // Автозаполнение из URL параметров
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const testId = urlParams.get('test_id');
+            const password = urlParams.get('password');
+            
+            console.log('URL params:', testId, password); // Для отладки
+            
+            if (testId) {
+                const testIdInput = document.getElementById('test-id');
+                if (testIdInput) {
+                    testIdInput.value = testId;
+                    console.log('Test ID set:', testId);
+                }
+            }
+            if (password) {
+                const passwordInput = document.getElementById('test-password');
+                if (passwordInput) {
+                    passwordInput.value = password;
+                    console.log('Password set:', password);
+                }
+            }
+            
+            // Если оба параметра есть, показываем индикацию
+            if (testId && password) {
+                const authBtn = document.getElementById('auth-btn');
+                if (authBtn) {
+                    authBtn.textContent = '✅ Данные подставлены - Продолжить';
+                    authBtn.style.animation = 'pulse 1.5s infinite';
+                }
+            }
+        });
+
+        async function verifyAccess() {
+            const testId = document.getElementById('test-id').value.trim();
+            const password = document.getElementById('test-password').value.trim();
+            const authBtn = document.getElementById('auth-btn');
+
+            if (!testId || !password) {
+                showError('Заполните все поля');
+                return;
+            }
+
+            // Показываем загрузку
+            authBtn.classList.add('btn-loading');
+            authBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/verify_test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ test_id: testId, password: password })
+                });
+
+                const data = await response.json();
+                if (data.valid) {
+                    currentTestId = testId;
+                    document.getElementById('auth-section').classList.add('hidden');
+                    document.getElementById('register-section').classList.remove('hidden');
+                    hideError();
+                } else {
+                    showError(data.error || 'Неверный ID или пароль теста');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Ошибка проверки доступа');
+            } finally {
+                // Скрываем загрузку
+                authBtn.classList.remove('btn-loading');
+                authBtn.disabled = false;
+            }
+        }
+
+        async function registerStudent() {
+            const name = document.getElementById('student-name').value.trim();
+            const group = document.getElementById('student-group').value.trim();
+            const registerBtn = document.getElementById('register-btn');
+
+            if (!name || !group) {
+                showError('Заполните все поля');
+                return;
+            }
+
+            if (!telegramId) {
+                telegramId = Date.now(); // Fallback для тестирования без Telegram
+            }
+
+            // Показываем загрузку
+            registerBtn.classList.add('btn-loading');
+            registerBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/register_student', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        telegram_id: telegramId,
+                        name: name,
+                        group_name: group,
+                        test_id: currentTestId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.status === 409 && data.already_completed) {
+                    // Студент уже проходил этот тест
+                    showError('Вы уже проходили этот тест. Повторное прохождение невозможно.');
+                    return;
+                }
+
+                if (!response.ok) {
+                    showError(data.error || 'Ошибка регистрации');
+                    return;
+                }
+
+                studentId = data.student_id;
+
+                // Загружаем вопросы и информацию о тесте
+                await loadTestInfo();
+                await loadQuestions();
+
+                document.getElementById('register-section').classList.add('hidden');
+                document.getElementById('test-section').classList.remove('hidden');
+                showQuestion();
+                hideError();
+
+                // Запускаем таймер если есть ограничение времени
+                if (testInfo.time_limit) {
+                    startTimer(testInfo.time_limit * 60); // в секундах
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Ошибка регистрации');
+            } finally {
+                // Скрываем загрузку
+                registerBtn.classList.remove('btn-loading');
+                registerBtn.disabled = false;
+            }
+        }
+
+        async function loadTestInfo() {
+            try {
+                const response = await fetch(`/api/get_test_info/${currentTestId}`);
+                testInfo = await response.json();
+            } catch (error) {
+                console.error('Error loading test info:', error);
+                testInfo = {};
+            }
+        }
+
+        async function loadQuestions() {
+            try {
+                const response = await fetch(`/api/get_questions/${currentTestId}`);
+                questions = await response.json();
+            } catch (error) {
+                console.error('Error loading questions:', error);
+                showError('Ошибка загрузки вопросов');
+            }
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                finishTest();
+                return;
+            }
+
+            const question = questions[currentQuestionIndex];
+            const container = document.getElementById('question-container');
+
+            container.innerHTML = `
+                <div class="question">
+                    <h3>${question.question_text}</h3>
+                    <div class="options">
+                        <div class="option" onclick="selectAnswer('A')" data-value="A">
+                            A) ${question.options[0]}
+                        </div>
+                        <div class="option" onclick="selectAnswer('B')" data-value="B">
+                            B) ${question.options[1]}
+                        </div>
+                        <div class="option" onclick="selectAnswer('C')" data-value="C">
+                            C) ${question.options[2]}
+                        </div>
+                        <div class="option" onclick="selectAnswer('D')" data-value="D">
+                            D) ${question.options[3]}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Восстанавливаем выбранный ответ если он был
+            if (answers[currentQuestionIndex]) {
+                const selectedOption = document.querySelector(`.option[data-value="${answers[currentQuestionIndex].answer}"]`);
+                if (selectedOption) {
+                    selectedOption.classList.add('selected');
+                }
+                document.getElementById('next-btn').classList.remove('hidden');
+            }
+
+            // Обновляем прогресс-бар
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progressPercent + '%';
+
+            document.getElementById('progress-text').textContent =
+                `Вопрос ${currentQuestionIndex + 1} из ${questions.length}`;
+
+            // Создаем навигацию по вопросам
+            updateQuestionNavigation();
+
+            // Управление кнопками навигации
+            updateNavigationButtons();
+        }
+
+        function updateQuestionNavigation() {
+            const navContainer = document.getElementById('question-nav');
+            navContainer.innerHTML = '';
+
+            // Создаем кнопки для каждого вопроса
+            for (let i = 0; i < questions.length; i++) {
+                const navBtn = document.createElement('button');
+                navBtn.className = 'nav-btn';
+                navBtn.textContent = i + 1;
+                navBtn.onclick = () => goToQuestion(i);
+
+                // Стилизация в зависимости от статуса
+                if (i === currentQuestionIndex) {
+                    navBtn.classList.add('current');
+                } else if (answers[i]) {
+                    navBtn.classList.add('answered');
+                } else {
+                    navBtn.classList.add('unanswered');
+                }
+
+                navContainer.appendChild(navBtn);
+            }
+        }
+
+        function goToQuestion(index) {
+            if (index >= 0 && index < questions.length) {
+                currentQuestionIndex = index;
+                showQuestion();
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+
+            // Предыдущий вопрос
+            if (currentQuestionIndex > 0) {
+                prevBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.add('hidden');
+            }
+
+            // Следующий/завершить
+            if (currentQuestionIndex >= questions.length - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        function selectAnswer(answer) {
+            // Убираем предыдущий выбор
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Выделяем выбранный
+            event.target.classList.add('selected');
+
+            // Сохраняем ответ
+            answers[currentQuestionIndex] = {
+                question_id: questions[currentQuestionIndex].id,
+                answer: answer,
+                correct: answer === questions[currentQuestionIndex].correct_answer,
+                points: questions[currentQuestionIndex].points
+            };
+
+            // Показываем кнопку "Следующий"
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            document.getElementById('next-btn').classList.add('hidden');
+            showQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        async function finishTest() {
+            // Подтверждение завершения
+            if (!confirm('Вы уверены, что хотите завершить тест? После завершения изменить ответы будет невозможно.')) {
+                return;
+            }
+
+            // Останавливаем таймер
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+
+            // Подсчитываем результат
+            let totalScore = 0;
+            let maxScore = 0;
+
+            answers.forEach(answer => {
+                if (answer.correct) {
+                    totalScore += answer.points;
+                }
+                maxScore += answer.points;
+            });
+
+            // Отправляем результат на сервер
+            const finishBtn = document.getElementById('finish-btn');
+            finishBtn.classList.add('btn-loading');
+            finishBtn.disabled = true;
+
+            try {
+                await fetch('/api/submit_result', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_id: studentId,
+                        test_id: currentTestId,
+                        score: totalScore,
+                        total_points: maxScore,
+                        answers: answers,
+                        time_spent: testInfo.time_limit ? (testInfo.time_limit * 60 - timeRemaining) : null
+                    })
+                });
+            } catch (error) {
+                console.error('Error submitting result:', error);
+            }
+
+            // Показываем результат с проверкой ответов
+            document.getElementById('test-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            document.getElementById('final-score').textContent =
+                `Ваш результат: ${totalScore} из ${maxScore} баллов (${Math.round(totalScore/maxScore*100)}%)`;
+
+            // Показываем проверку ответов
+            showAnswersReview();
+        }
+
+        function showAnswersReview() {
+            const container = document.getElementById('answers-list');
+            container.innerHTML = '';
+
+            questions.forEach((question, index) => {
+                const answer = answers[index];
+                const isCorrect = answer && answer.correct;
+                const userAnswer = answer ? answer.answer : 'Не отвечен';
+
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'question-preview';
+                answerDiv.innerHTML = `
+                    <div class="question-number">Вопрос ${index + 1}</div>
+                    <p><strong>Вопрос:</strong> ${question.question_text}</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+                        <div>
+                            <strong>Ваш ответ:</strong>
+                            <div style="color: ${isCorrect ? '#28A745' : '#DC3545'}; font-weight: bold;">
+                                ${userAnswer} ${isCorrect ? '✓' : '✗'}
+                            </div>
+                        </div>
+                        <div>
+                            <strong>Правильный ответ:</strong>
+                            <div style="color: #28A745; font-weight: bold;">
+                                ${question.correct_answer}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; margin-top: 10px;">
+                        <strong>Варианты ответов:</strong>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            <li style="color: ${question.correct_answer === 'A' ? '#28A745; font-weight: bold' : 'inherit'}">
+                                A) ${question.options[0]}
+                            </li>
+                            <li style="color: ${question.correct_answer === 'B' ? '#28A745; font-weight: bold' : 'inherit'}">
+                                B) ${question.options[1]}
+                            </li>
+                            <li style="color: ${question.correct_answer === 'C' ? '#28A745; font-weight: bold' : 'inherit'}">
+                                C) ${question.options[2]}
+                            </li>
+                            <li style="color: ${question.correct_answer === 'D' ? '#28A745; font-weight: bold' : 'inherit'}">
+                                D) ${question.options[3]}
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 10px; padding: 8px; background: ${isCorrect ? '#D4EDDA' : '#F8D7DA'}; border-radius: 5px; text-align: center;">
+                        ${isCorrect ? 'Правильно! +' + question.points + ' баллов' : 'Неправильно. Правильный ответ: ' + question.correct_answer}
+                    </div>
+                `;
+                container.appendChild(answerDiv);
+            });
+        }
+
+        function startTimer(totalSeconds) {
+            timeRemaining = totalSeconds;
+            const timerContainer = document.getElementById('timer-container');
+            const timerElement = document.getElementById('timer');
+
+            timerContainer.classList.remove('hidden');
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                timerElement.textContent = `Осталось: ${timeString}`;
+
+                // Предупреждение за 5 минут
+                if (timeRemaining <= 300) {
+                    timerElement.classList.add('timer-warning');
+                }
+
+                // Автоматическое завершение при истечении времени
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Время вышло! Тест будет автоматически завершен.');
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('error-message').classList.add('hidden');
+        }
+
+        // Создание частиц для фона
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 25;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // 3D параллакс эффект для мыши
+        function initParallax() {
+            const container = document.querySelector('.container');
+            const clouds = document.querySelectorAll('.cloud');
+            const particles = document.querySelectorAll('.particle');
+
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+
+                // Параллакс для облаков
+                clouds.forEach((cloud, index) => {
+                    const speed = (index + 1) * 0.2;
+                    const x = (mouseX - 0.5) * speed;
+                    const y = (mouseY - 0.5) * speed;
+                    cloud.style.transform = `translate(${x}px, ${y}px)`;
+                });
+
+                // Параллакс для частиц
+                particles.forEach((particle, index) => {
+                    const speed = (index % 3 + 1) * 0.15;
+                    const x = (mouseX - 0.5) * speed;
+                    const y = (mouseY - 0.5) * speed;
+                    particle.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            });
+
+            // Сброс трансформаций при уходе мыши
+            document.addEventListener('mouseleave', () => {
+                clouds.forEach(cloud => {
+                    cloud.style.transform = '';
+                });
+                particles.forEach(particle => {
+                    particle.style.transform = '';
+                });
+            });
+        }
+
+        // Анимация счетчика для статистики
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 2000; // ms
+
+            counters.forEach(counter => {
+                const originalText = counter.textContent.trim();
+                let target = 0;
+                let isRating = false;
+
+                // Обработка специальных случаев
+                if (originalText.includes('/')) {
+                    // Для рейтинга типа "4.9/5"
+                    const parts = originalText.split('/');
+                    if (parts.length === 2) {
+                        target = parseFloat(parts[0]);
+                        isRating = true;
+                    }
+                } else {
+                    // Для обычных чисел
+                    target = parseFloat(originalText.replace(/[^\d.]/g, ''));
+                }
+
+                if (isNaN(target)) return;
+
+                let current = 0;
+                const increment = target / (speed / 16); // 60fps
+                const hasK = originalText.includes('K');
+                const hasPlus = originalText.includes('+');
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                        // Восстанавливаем оригинальный формат
+                        if (isRating) {
+                            counter.textContent = originalText;
+                        }
+                    }
+
+                    let displayText;
+                    if (isRating) {
+                        displayText = current.toFixed(1) + '/5';
+                    } else {
+                        displayText = Math.floor(current);
+                        if (hasK) displayText += 'K';
+                        if (hasPlus) displayText = '+' + displayText;
+                    }
+
+                    counter.textContent = displayText;
+                }, 16);
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создаем частицы
+            createParticles();
+
+            // Инициализируем 3D параллакс
+            initParallax();
+
+            // Запускаем анимацию счетчиков статистики
+            setTimeout(animateCounters, 500);
+        });
+
+        // ============================================
+        // МАГНИТНЫЕ КНОПКИ
+        // ============================================
+        function initMagneticButtons() {
+            const buttons = document.querySelectorAll('.btn, .btn-start, .btn-primary, .btn-secondary, .nav-btn, #prev-btn, #next-btn, #finish-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mousemove', function(e) {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    const distance = Math.sqrt(x * x + y * y);
+                    if (distance < 60) {
+                        button.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.02)`;
+                    }
+                });
+                button.addEventListener('mouseleave', function() {
+                    button.style.transform = 'translate(0, 0) scale(1)';
+                });
+            });
+        }
+
+        setTimeout(initMagneticButtons, 500);
+        setInterval(() => {
+            const newButtons = document.querySelectorAll('.btn, .nav-btn');
+            if (newButtons.length > 0) initMagneticButtons();
+        }, 2000);
+    </script>
+</body>
+</html>

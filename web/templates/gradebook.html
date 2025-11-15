@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УчениЧОК - Аналитика теста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #FFFFFF;
+            background-attachment: fixed;
+            position: relative;
+            color: #1E293B;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            perspective: 1000px;
+            overflow-x: hidden;
+        }
+
+        /* ANIMATED MESH GRADIENT BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 60% 70%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+            z-index: -1;
+            animation: meshMove 20s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes meshMove {
+            0%, 100% {
+                background-position: 0% 50%, 100% 50%, 50% 0%, 50% 100%;
+            }
+            25% {
+                background-position: 50% 100%, 0% 50%, 100% 50%, 0% 0%;
+            }
+            50% {
+                background-position: 100% 50%, 50% 0%, 50% 100%, 100% 100%;
+            }
+            75% {
+                background-position: 50% 0%, 100% 50%, 0% 50%, 100% 0%;
+            }
+        }
+
+        /* Анимированные облака с параллаксом */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: float 20s infinite linear;
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+        }
+
+        .cloud:nth-child(1) {
+            width: 120px;
+            height: 60px;
+            top: 10%;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            width: 80px;
+            height: 40px;
+            top: 20%;
+            left: -100px;
+            animation-delay: 5s;
+        }
+
+        .cloud:nth-child(3) {
+            width: 100px;
+            height: 50px;
+            top: 5%;
+            right: -130px;
+            animation-delay: 10s;
+        }
+
+        .cloud:nth-child(4) {
+            width: 90px;
+            height: 45px;
+            top: 15%;
+            right: -110px;
+            animation-delay: 15s;
+        }
+
+        .cloud:nth-child(5) {
+            width: 110px;
+            height: 55px;
+            top: 25%;
+            left: -140px;
+            animation-delay: 7s;
+        }
+
+        .cloud:nth-child(6) {
+            width: 70px;
+            height: 35px;
+            top: 8%;
+            right: -90px;
+            animation-delay: 12s;
+        }
+
+        .cloud:nth-child(7) {
+            width: 95px;
+            height: 48px;
+            top: 30%;
+            left: -120px;
+            animation-delay: 18s;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Floating animation */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        /* Анимация появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Soft glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Modern gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid #E2E8F0;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .back-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: none;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 14px 0 rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .back-btn:hover::before {
+            left: 100%;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px 0 rgba(139, 92, 246, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .test-header {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .test-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.03) 0%, rgba(168, 85, 247, 0.03) 100%);
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .test-title {
+            font-size: 1.8em;
+            color: #1E293B;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .test-meta {
+            color: #64748B;
+            font-size: 0.9em;
+        }
+
+        /* Панель поиска и фильтров */
+        .search-filters {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .search-filters::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border-radius: 14px;
+            z-index: -1;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 15px;
+            border: 2px solid #E1E8ED;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #E1E8ED;
+            border-radius: 8px;
+            font-size: 16px;
+            min-width: 150px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 2px solid transparent;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-12px) scale(1.05) rotateX(5deg) rotateY(2deg);
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.25), 0 0 0 1px rgba(139, 92, 246, 0.3), 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .stat-card:hover::before {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+        }
+
+        .stat-number {
+            font-size: 4em;
+            font-weight: 900;
+            color: #8B5CF6;
+            margin-bottom: 15px;
+            font-style: normal;
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            color: #64748B;
+            font-size: 1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Карточки студентов */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .student-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .student-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border-radius: 14px;
+            z-index: -1;
+        }
+
+        .student-card:hover {
+            transform: translateY(-8px) scale(1.03) rotateX(3deg) rotateY(1deg);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15), 0 0 0 1px rgba(139, 92, 246, 0.2), 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .student-card:hover::before {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #1E293B;
+            font-size: 1.1em;
+        }
+
+        .student-group {
+            color: #64748B;
+            font-size: 0.9em;
+            margin-top: 2px;
+        }
+
+        .grade-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .grade-badge.A { background: #D4EDDA; color: #155724; }
+        .grade-badge.B { background: #D1ECF1; color: #0C5460; }
+        .grade-badge.C { background: #FFF3CD; color: #856404; }
+        .grade-badge.F { background: #F8D7DA; color: #721C24; }
+
+        .score-display {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1E293B;
+            margin: 10px 0;
+        }
+
+        .score-percentage {
+            color: #64748B;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .completion-time {
+            color: #64748B;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+
+        .card-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-details {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex: 1;
+            text-transform: none;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 14px 0 rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-details:hover::before {
+            left: 100%;
+        }
+
+        .btn-details:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px 0 rgba(139, 92, 246, 0.4);
+        }
+
+        /* Пагинация */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        .page-btn {
+            padding: 10px 16px;
+            border: 2px solid #E1E8ED;
+            background: white;
+            color: #8B5CF6;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-btn:hover {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            margin: 2% auto;
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.02) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border-radius: 22px;
+            z-index: -1;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: #1E293B;
+            border-bottom: 2px solid #8B5CF6;
+            padding-bottom: 10px;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #64748B;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: #8B5CF6;
+            transform: scale(1.1);
+        }
+
+        .answer-review {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #E1E8ED;
+            border-radius: 8px;
+            background: #F8F9FA;
+        }
+
+        .answer-review.correct {
+            border-left: 4px solid #28A745;
+            background: #D4EDDA;
+        }
+
+        .answer-review.incorrect {
+            border-left: 4px solid #DC3545;
+            background: #F8D7DA;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1E293B;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .option {
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .option.correct {
+            background: #D4EDDA;
+            border: 2px solid #28A745;
+            font-weight: bold;
+        }
+
+        .option.selected {
+            background: #FFF3CD;
+            border: 2px solid #FFC107;
+        }
+
+        .option.selected.correct {
+            background: #D4EDDA;
+            border: 2px solid #28A745;
+        }
+
+        .option.selected.incorrect {
+            background: #F8D7DA;
+            border: 2px solid #DC3545;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #64748B;
+            font-size: 1.2em;
+            grid-column: 1 / -1;
+        }
+
+        /* Графики и аналитика */
+        .analytics-section {
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin: 80px 0;
+            position: relative;
+            background-clip: padding-box;
+            isolation: isolate;
+        }
+
+        .analytics-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.03) 0%, rgba(168, 85, 247, 0.03) 100%);
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .analytics-section::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #8B5CF6, #A855F7, #C084FC, #8B5CF6, transparent);
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-container {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 1px solid #E2E8F0;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1E293B;
+            margin-bottom: 15px;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #E1E8ED, #F8F9FA);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        .difficulty-list {
+            margin-top: 15px;
+        }
+
+        .difficulty-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #E1E8ED;
+        }
+
+        .difficulty-item:last-child {
+            border-bottom: none;
+        }
+
+        .difficulty-question {
+            flex: 1;
+            font-size: 0.9em;
+            color: #1E293B;
+        }
+
+        .difficulty-stats {
+            font-size: 0.8em;
+            color: #64748B;
+        }
+
+        .difficulty-bar {
+            width: 60px;
+            height: 6px;
+            background: #E1E8ED;
+            border-radius: 3px;
+            margin-left: 10px;
+            overflow: hidden;
+        }
+
+        .difficulty-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #DC3545, #FFC107);
+            border-radius: 3px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .search-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-input,
+            .filter-select {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .stat-card {
+                padding: 25px;
+                min-height: 120px;
+            }
+
+            .stat-number {
+                font-size: 3em;
+            }
+
+            .student-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cloud {
+                display: none;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .test-header {
+                padding: 25px;
+                border-radius: 16px;
+            }
+
+            .search-filters {
+                padding: 20px;
+                border-radius: 12px;
+            }
+
+            .analytics-section {
+                padding: 30px;
+                margin: 40px 0;
+            }
+
+            .modal-content {
+                padding: 25px;
+                width: 95%;
+            }
+        }
+
+        /* FLOATING ACTION BUTTON (FAB) */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 8px 24px rgba(139, 92, 246, 0.4),
+                0 0 0 0 rgba(139, 92, 246, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fabPulse 3s ease-in-out infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 
+                0 12px 32px rgba(139, 92, 246, 0.5),
+                0 0 0 8px rgba(139, 92, 246, 0.1);
+        }
+
+        .fab::before {
+            content: '↑';
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        @keyframes fabPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 8px 24px rgba(139, 92, 246, 0.4),
+                    0 0 0 0 rgba(139, 92, 246, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 8px 24px rgba(139, 92, 246, 0.4),
+                    0 0 0 15px rgba(139, 92, 246, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .fab {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные облака -->
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">УчениЧОК</div>
+            <button class="back-btn" onclick="goBack()">← Назад в кабинет</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="test-header">
+            <div class="test-title" id="test-title">Загрузка...</div>
+            <div class="test-meta" id="test-meta"></div>
+        </div>
+
+        <!-- Панель поиска и фильтров -->
+        <div class="search-filters">
+            <div class="search-row">
+                <input type="text" class="search-input" id="search-input" placeholder="🔍 Поиск по имени студента...">
+                <select class="filter-select" id="grade-filter">
+                    <option value="">Все оценки</option>
+                    <option value="5">Отлично (5)</option>
+                    <option value="4">Хорошо (4)</option>
+                    <option value="3">Удовлетворительно (3)</option>
+                    <option value="2">Неудовлетворительно (2)</option>
+                </select>
+                <select class="filter-select" id="sort-select">
+                    <option value="name">По имени</option>
+                    <option value="score-desc">По баллам ↓</option>
+                    <option value="score-asc">По баллам ↑</option>
+                    <option value="time-desc">По времени ↓</option>
+                    <option value="time-asc">По времени ↑</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Аналитика и статистика -->
+        <div class="analytics-section">
+            <h2 style="margin-bottom: 20px; color: #2C3E50;">📊 Аналитика результатов</h2>
+            <div class="analytics-grid">
+                <div class="chart-container">
+                    <div class="chart-title">Распределение оценок</div>
+                    <div class="chart-placeholder" id="grades-chart">
+                        Загрузка графика...
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">Сложные вопросы</div>
+                    <div id="difficult-questions">
+                        Загрузка данных...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <span class="stat-number" id="total-students">0</span>
+                <span class="stat-label">Всего студентов</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="avg-score">0%</span>
+                <span class="stat-label">Средний балл</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="passed-count">0</span>
+                <span class="stat-label">Сдали тест</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="excellent-count">0</span>
+                <span class="stat-label">Отличники</span>
+            </div>
+        </div>
+
+        <!-- Карточки студентов -->
+        <div class="students-grid" id="students-grid">
+            <div class="no-results">Загрузка результатов...</div>
+        </div>
+
+        <!-- Пагинация -->
+        <div class="pagination" id="pagination" style="display: none;">
+            <button class="page-btn" id="prev-page" onclick="changePage(-1)">←</button>
+            <span class="page-info" id="page-info">Страница 1 из 1</span>
+            <button class="page-btn" id="next-page" onclick="changePage(1)">→</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно с деталями ответа студента -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="student-name-modal">Ответы студента</h3>
+            <div id="answers-details"></div>
+        </div>
+    </div>
+
+    <script>
+        let testId = "{{ test_id }}";
+        let gradingScale = {"5": 90, "4": 75, "3": 60, "2": 0};
+        let allResults = [];
+        let filteredResults = [];
+        let currentPage = 1;
+        const itemsPerPage = 12;
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTestInfo();
+            loadResults();
+
+            // Обработчики событий для поиска и фильтров
+            document.getElementById('search-input').addEventListener('input', filterResults);
+            document.getElementById('grade-filter').addEventListener('change', filterResults);
+            document.getElementById('sort-select').addEventListener('change', filterResults);
+        });
+
+        // Инициализация Telegram Web App
+        if (window.Telegram && window.Telegram.WebApp) {
+            const webApp = window.Telegram.WebApp;
+            webApp.ready();
+            webApp.expand();
+        }
+
+        async function loadTestInfo() {
+            try {
+                const response = await fetch(`/api/get_test_info/${testId}`, {
+                    credentials: 'include'
+                });
+                const testInfo = await response.json();
+
+                document.getElementById('test-title').textContent = testInfo.title;
+                document.getElementById('test-meta').innerHTML = `
+                    ID теста: ${testInfo.id} |
+                    Вопросов: ${testInfo.question_count} |
+                    Создан: ${new Date(testInfo.created_at).toLocaleDateString('ru-RU')} |
+                    ${testInfo.time_limit ? `Время: ${testInfo.time_limit} мин` : 'Без ограничения'}
+                `;
+            } catch (error) {
+                console.error('Error loading test info:', error);
+            }
+        }
+
+        async function loadResults() {
+            try {
+                const response = await fetch(`/api/get_detailed_test_results/${testId}`, {
+                    credentials: 'include'
+                });
+                allResults = await response.json();
+
+                updateStats(allResults);
+                filterResults();
+            } catch (error) {
+                console.error('Error loading results:', error);
+                document.getElementById('students-grid').innerHTML = `
+                    <div class="no-results" style="color: #DC3545;">Ошибка загрузки результатов</div>
+                `;
+            }
+        }
+
+        function updateStats(results) {
+            const totalStudents = results.length;
+            let totalScore = 0;
+            let passedCount = 0;
+            let excellentCount = 0;
+
+            // Подсчет статистики
+            results.forEach(result => {
+                const percentage = Math.round((result.score / result.total_points) * 100);
+                totalScore += percentage;
+
+                if (percentage >= 60) passedCount++;
+                if (percentage >= 90) excellentCount++;
+            });
+
+            const avgScore = totalStudents > 0 ? Math.round(totalScore / totalStudents) : 0;
+
+            // Обновление счетчиков
+            document.getElementById('total-students').textContent = totalStudents;
+            document.getElementById('avg-score').textContent = avgScore + '%';
+            document.getElementById('passed-count').textContent = passedCount;
+            document.getElementById('excellent-count').textContent = excellentCount;
+
+            // Построение графиков
+            buildCharts(results);
+        }
+
+        function buildCharts(results) {
+            // График распределения оценок
+            const gradeCounts = { '5': 0, '4': 0, '3': 0, '2': 0 };
+            results.forEach(result => {
+                const percentage = Math.round((result.score / result.total_points) * 100);
+                const grade = calculateGrade(percentage);
+                gradeCounts[grade]++;
+            });
+
+            const chartHtml = `
+                <div style="display: flex; height: 100%; align-items: end; gap: 10px;">
+                    <div style="flex: 1; text-align: center;">
+                        <div style="height: ${gradeCounts['5'] * 20}px; background: #28A745; border-radius: 4px 4px 0 0; margin-bottom: 5px;"></div>
+                        <div style="font-size: 0.8em; color: #666;">5 (${gradeCounts['5']})</div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="height: ${gradeCounts['4'] * 20}px; background: #17A2B8; border-radius: 4px 4px 0 0; margin-bottom: 5px;"></div>
+                        <div style="font-size: 0.8em; color: #666;">4 (${gradeCounts['4']})</div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="height: ${gradeCounts['3'] * 20}px; background: #FFC107; border-radius: 4px 4px 0 0; margin-bottom: 5px;"></div>
+                        <div style="font-size: 0.8em; color: #666;">3 (${gradeCounts['3']})</div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="height: ${gradeCounts['2'] * 20}px; background: #DC3545; border-radius: 4px 4px 0 0; margin-bottom: 5px;"></div>
+                        <div style="font-size: 0.8em; color: #666;">2 (${gradeCounts['2']})</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('grades-chart').innerHTML = chartHtml;
+
+            // Анализ сложных вопросов
+            analyzeDifficultQuestions(results);
+        }
+
+        async function analyzeDifficultQuestions(results) {
+            try {
+                // Получаем вопросы теста
+                const questionsResponse = await fetch(`/api/get_questions/${testId}`, {
+                    credentials: 'include'
+                });
+                const questions = await questionsResponse.json();
+
+                // Получаем ответы всех студентов
+                const questionStats = {};
+                questions.forEach((q, index) => {
+                    questionStats[index + 1] = {
+                        text: q.question_text.substring(0, 50) + '...',
+                        correct: 0,
+                        total: 0
+                    };
+                });
+
+                // Анализируем ответы
+                for (const result of results) {
+                    try {
+                        const answersResponse = await fetch(`/api/get_student_answers/${testId}/${result.student_id}`, {
+                            credentials: 'include'
+                        });
+                        const answers = await answersResponse.json();
+
+                        answers.forEach((answer, index) => {
+                            const questionNum = index + 1;
+                            if (questionStats[questionNum]) {
+                                questionStats[questionNum].total++;
+                                if (answer.selected_answer === answer.correct_answer) {
+                                    questionStats[questionNum].correct++;
+                                }
+                            }
+                        });
+                    } catch (e) {
+                        console.log('Error loading answers for student', result.student_id);
+                    }
+                }
+
+                // Сортируем по проценту неправильных ответов
+                const sortedQuestions = Object.entries(questionStats)
+                    .map(([num, stats]) => ({
+                        num: parseInt(num),
+                        ...stats,
+                        percentage: stats.total > 0 ? Math.round(((stats.total - stats.correct) / stats.total) * 100) : 0
+                    }))
+                    .filter(q => q.total > 0)
+                    .sort((a, b) => b.percentage - a.percentage)
+                    .slice(0, 5); // Топ-5 сложных
+
+                const questionsHtml = sortedQuestions.length > 0 ?
+                    sortedQuestions.map(q => `
+                        <div class="difficulty-item">
+                            <div class="difficulty-question">${q.num}. ${q.text}</div>
+                            <div class="difficulty-stats">${q.correct}/${q.total} (${q.percentage}% ошибок)</div>
+                            <div class="difficulty-bar">
+                                <div class="difficulty-fill" style="width: ${q.percentage}%"></div>
+                            </div>
+                        </div>
+                    `).join('') :
+                    '<div style="text-align: center; color: #666; padding: 20px;">Недостаточно данных для анализа</div>';
+
+                document.getElementById('difficult-questions').innerHTML = `<div class="difficulty-list">${questionsHtml}</div>`;
+
+            } catch (error) {
+                console.error('Error analyzing questions:', error);
+                document.getElementById('difficult-questions').innerHTML = '<div style="text-align: center; color: #DC3545;">Ошибка анализа вопросов</div>';
+            }
+        }
+
+        function filterResults() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const gradeFilter = document.getElementById('grade-filter').value;
+            const sortBy = document.getElementById('sort-select').value;
+
+            // Фильтрация
+            filteredResults = allResults.filter(result => {
+                const percentage = Math.round((result.score / result.total_points) * 100);
+                const grade = calculateGrade(percentage);
+
+                // Поиск по имени
+                const nameMatch = result.student_name.toLowerCase().includes(searchTerm);
+
+                // Фильтр по оценке
+                const gradeMatch = !gradeFilter || grade === gradeFilter;
+
+                return nameMatch && gradeMatch;
+            });
+
+            // Сортировка
+            filteredResults.sort((a, b) => {
+                switch (sortBy) {
+                    case 'score-desc':
+                        return (b.score / b.total_points) - (a.score / a.total_points);
+                    case 'score-asc':
+                        return (a.score / a.total_points) - (b.score / b.total_points);
+                    case 'time-desc':
+                        return new Date(b.completed_at) - new Date(a.completed_at);
+                    case 'time-asc':
+                        return new Date(a.completed_at) - new Date(b.completed_at);
+                    case 'name':
+                    default:
+                        return a.student_name.localeCompare(b.student_name);
+                }
+            });
+
+            currentPage = 1;
+            displayResults();
+        }
+
+        function displayResults() {
+            const container = document.getElementById('students-grid');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageResults = filteredResults.slice(startIndex, endIndex);
+
+            if (filteredResults.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        📝 ${allResults.length === 0 ? 'Пока никто не прошел этот тест' : 'Нет результатов по заданным критериям'}
+                    </div>
+                `;
+                document.getElementById('pagination').style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            pageResults.forEach(result => {
+                const percentage = Math.round((result.score / result.total_points) * 100);
+                const grade = calculateGrade(percentage);
+                const gradeClass = getGradeClass(grade);
+
+                const completionDate = new Date(result.completed_at);
+                const timeString = completionDate.toLocaleDateString('ru-RU') + ' ' +
+                                 completionDate.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+
+                html += `
+                    <div class="student-card">
+                        <div class="student-header">
+                            <div>
+                                <div class="student-name">${result.student_name}</div>
+                                <div class="student-group">${result.group_name}</div>
+                            </div>
+                            <div class="grade-badge ${gradeClass}">${grade}</div>
+                        </div>
+                        <div class="score-display">
+                            ${result.score}/${result.total_points}
+                            <span class="score-percentage">(${percentage}%)</span>
+                        </div>
+                        <div class="completion-time">Завершено: ${timeString}</div>
+                        <div class="card-actions">
+                            <button class="btn-details" onclick="showStudentDetails('${result.student_id}', '${result.student_name}')">
+                                📋 Подробно
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Пагинация
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredResults.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            const pageInfo = document.getElementById('page-info');
+            const prevBtn = document.getElementById('prev-page');
+            const nextBtn = document.getElementById('next-page');
+
+            if (totalPages <= 1) {
+                pagination.style.display = 'none';
+                return;
+            }
+
+            pagination.style.display = 'flex';
+            pageInfo.textContent = `Страница ${currentPage} из ${totalPages}`;
+
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.classList.toggle('active', currentPage !== 1);
+
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.classList.toggle('active', currentPage !== totalPages);
+        }
+
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredResults.length / itemsPerPage);
+            currentPage += direction;
+
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            displayResults();
+        }
+
+        function calculateGrade(percentage) {
+            if (percentage >= gradingScale['5']) return '5';
+            if (percentage >= gradingScale['4']) return '4';
+            if (percentage >= gradingScale['3']) return '3';
+            if (percentage >= gradingScale['2']) return '2';
+            return '2';
+        }
+
+        function getGradeClass(grade) {
+            const classes = {
+                '5': 'A', '4': 'B', '3': 'C', '2': 'F'
+            };
+            return classes[grade] || 'F';
+        }
+
+        async function showStudentDetails(studentId, studentName) {
+            try {
+                const response = await fetch(`/api/get_student_answers/${testId}/${studentId}`, {
+                    credentials: 'include'
+                });
+                const answers = await response.json();
+
+                document.getElementById('student-name-modal').textContent = `Ответы студента: ${studentName}`;
+
+                let html = '';
+                answers.forEach((answer, index) => {
+                    const isCorrect = answer.selected_answer === answer.correct_answer;
+                    const answerClass = isCorrect ? 'correct' : 'incorrect';
+
+                    html += `
+                        <div class="answer-review ${answerClass}">
+                            <div class="question-text">
+                                Вопрос ${index + 1}: ${answer.question_text}
+                            </div>
+                            <div class="answer-options">
+                                <div class="option ${answer.correct_answer === 'A' ? 'correct' : ''} ${answer.selected_answer === 'A' ? 'selected' : ''}">
+                                    A) ${answer.option_a}
+                                </div>
+                                <div class="option ${answer.correct_answer === 'B' ? 'correct' : ''} ${answer.selected_answer === 'B' ? 'selected' : ''}">
+                                    B) ${answer.option_b}
+                                </div>
+                                <div class="option ${answer.correct_answer === 'C' ? 'correct' : ''} ${answer.selected_answer === 'C' ? 'selected' : ''}">
+                                    C) ${answer.option_c}
+                                </div>
+                                <div class="option ${answer.correct_answer === 'D' ? 'correct' : ''} ${answer.selected_answer === 'D' ? 'selected' : ''}">
+                                    D) ${answer.option_d}
+                                </div>
+                            </div>
+                            <div style="margin-top: 10px; font-weight: bold;">
+                                ${isCorrect ? '✅ Правильно (+' + answer.points + ' баллов)' : '❌ Неправильно. Правильный ответ: ' + answer.correct_answer}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('answers-details').innerHTML = html;
+                document.getElementById('details-modal').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading student answers:', error);
+                alert('Ошибка загрузки ответов студента');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('details-modal').style.display = 'none';
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Закрытие модального окна по клику вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('details-modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // ============================================
+        // НОВЫЕ ФУНКЦИИ: FAB И МАГНИТНЫЕ КНОПКИ
+        // ============================================
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function toggleFAB() {
+            const fab = document.querySelector('.fab');
+            if (fab) {
+                if (window.scrollY > 500) {
+                    fab.style.opacity = '1';
+                    fab.style.pointerEvents = 'all';
+                } else {
+                    fab.style.opacity = '0';
+                    fab.style.pointerEvents = 'none';
+                }
+            }
+        }
+
+        // Инициализация магнитных кнопок
+        function initMagneticButtons() {
+            const buttons = document.querySelectorAll('.btn-details, .back-btn, .page-btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('mousemove', function(e) {
+                    const rect = button.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    const distance = Math.sqrt(x * x + y * y);
+                    const maxDistance = 60;
+                    
+                    if (distance < maxDistance) {
+                        const strength = 0.2;
+                        button.style.transform = `translate(${x * strength}px, ${y * strength}px) scale(1.02)`;
+                    }
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    button.style.transform = 'translate(0, 0) scale(1)';
+                });
+            });
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('load', function() {
+            // Инициализируем FAB
+            const fab = document.querySelector('.fab');
+            if (fab) {
+                fab.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                window.addEventListener('scroll', toggleFAB);
+            }
+            
+            // Инициализируем магнитные кнопки
+            initMagneticButtons();
+        });
+    </script>
+
+    <!-- Floating Action Button -->
+    <div class="fab" onclick="scrollToTop()" title="Наверх"></div>
+</body>
+</html>
